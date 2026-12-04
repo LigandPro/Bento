@@ -1,0 +1,18 @@
+source_roots = ["src"]
+forbid_circular_dependencies = true
+
+[[modules]]
+path = "bento.cli"
+depends_on = ["bento.glosa_parallel", "bento.envcheck", "bento.pockets"]
+
+[[modules]]
+path = "bento.envcheck"
+depends_on = []
+
+[[modules]]
+path = "bento.glosa_parallel"
+depends_on = ["bento.pockets"]
+
+[[modules]]
+path = "bento.pockets"
+depends_on = []
