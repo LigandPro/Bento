@@ -199,7 +199,7 @@ def _prepare_one_complex(task: tuple[Any, ...]) -> tuple[str, bool, bool, bool, 
                 dup_cf.write_bytes(primary_cf.read_bytes())
 
         return canonical_uid, prep.reused_existing, prep.used_fallback, False, ""
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         return canonical_uid, False, False, False, str(exc)
 
 
@@ -385,7 +385,7 @@ def _score_one_shard(task: tuple[Any, ...]) -> tuple[int, int, int, int, float, 
                     timeout=timeout,
                 )
                 val = parse_glosa_stdout(completed.stdout)
-            except Exception:  # noqa: BLE001
+            except Exception:
                 val = ""
             row.append(val)
             if val:
